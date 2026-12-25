@@ -67,7 +67,7 @@ Type or dictate a question, choose whether to share the open block and keep rela
 
 The app targets iOS and iPadOS 17 or later. The interface supports English, German, Spanish and Simplified Chinese. Program identifiers and source code remain in their original language.
 
-Planned German pricing is **€7.99 per month** or **€79.99 per year**. Both auto-renewing subscriptions include the same app features. The applicable price will be shown in the App Store. Manage subscriptions through your Apple Account.
+Eligible new subscribers will be able to try either plan free for three days at launch, once per subscription group. Cancel in Apple subscriptions at least 24 hours before the trial ends to avoid being charged. Otherwise, billing starts automatically for the selected plan. Local App Store prices apply. Planned German pricing is **€7.99 per month** or **€79.99 per year**. Both auto-renewing subscriptions include the same app features. The applicable price will be shown in the App Store. Manage subscriptions through your Apple Account.
 
 ## Report bugs and request features here
 

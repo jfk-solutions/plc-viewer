@@ -137,3 +137,29 @@ footer p{margin-top:22px;font-size:14px}
  .phone{opacity:1;transform:translateX(calc(116.67% * var(--shift))) scale(calc(1 + var(--shift) * 1.28)) rotateZ(calc(-4deg + 4deg * var(--shift)))}
  .tablet{opacity:calc(1 - var(--shift));transform:translateX(calc(68% * var(--shift))) rotateY(-12deg) rotateZ(3deg)}
 }
+.language{position:relative;display:inline-flex;align-items:center}
+.language:after{content:"";position:absolute;right:13px;width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg);pointer-events:none}
+#lang{appearance:none;-webkit-appearance:none;padding:0 37px 0 12px;max-width:none;min-height:44px;border:none;border-radius:10px}
+.theme{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid #8698b05e;border-radius:50%}
+.theme:hover,#lang:hover{background:#8096b422;color:inherit}
+nav .theme{margin-right:-16px}
+.controls{display:flex;justify-content:center;align-items:center;gap:14px}
+.trial{font-weight:620;font-size:clamp(23px,3vw,34px);letter-spacing:-.03em;color:var(--blue)}
+.prices{margin-top:24px}
+:root[data-theme=dark]{color-scheme:dark;--paper:#0c111b;--blue:#8ebeff;--line:#344158;--ink:#f3f6fc;--mute:#bdcbe0}
+[data-theme=dark] header{background:var(--paper)}
+[data-theme=dark] .stage{background:linear-gradient(#0c111b 10%,#102647 65%,#153d70)}
+[data-theme=dark] .cta{color:#071525}
+[data-theme=dark] .cta:hover{background:#c5dfff}
+[data-theme=dark] .preview{background:#1b273a}
+[data-theme=dark] #gallery button:hover .preview{background:#283c56}
+[data-theme=dark] .switch [aria-pressed=true]{color:#111b26}
+[data-theme=dark] footer{background:#060a11}
+[data-theme=light] .stage:before,[data-theme=light] .theater{background:#e2ecf8;color:#121820}
+[data-theme=light] .theater{background:transparent}
+[data-theme=light] .theater .switch [aria-pressed=true]{background:#121820;color:#fff}
+[data-theme=light] .note{color:#40516a}
+video{box-shadow:0 0 0 1px #7f91ac57,0 16px 50px #06183822}
+@media(max-width:760px){nav .theme{margin-right:0}nav{gap:4px}.language:after{right:10px}#lang{padding:0 30px 0 8px}.brand{margin-right:auto}.links{margin:0 8px 0 0}}
+@media(max-width:425px){.links{display:none}}
+@media(max-width:360px){.brand{font-size:15px;gap:4px}.brand img{width:24px;height:24px}#lang{font-size:13px}}

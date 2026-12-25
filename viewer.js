@@ -34,8 +34,9 @@ function loadVideo(){
  next.muted=true;
  next.playsInline=true;
  next.preload='metadata';
- next.poster='assets/'+device+'-poster.png';
- next.src='assets/'+device+'.mp4?v=dosierung';
+ const asset='assets/'+device+'-'+document.documentElement.dataset.theme;
+ next.poster=asset+'.png';
+ next.src=asset+'.mp4';
  next.setAttribute('aria-label','PLC Viewer · '+deviceName(device));
  next.onloadedmetadata=()=>{
   if(video!==next)return;
@@ -123,7 +124,14 @@ $('#lang').onchange=e=>{
  render();
 };
 render();
-loadVideo();
+function syncTheme(){
+ const theme=document.documentElement.dataset.theme;
+ $('.pair .phone img').src=theme==='dark'?'assets/phone-dark-watch.png':'assets/phone/scl.png';
+ $('.pair .tablet img').src=theme==='dark'?'assets/pad-dark.png':'assets/pad/cem.png';
+ loadVideo();
+}
+addEventListener('themechange',syncTheme);
+syncTheme();
 const clamp=x=>Math.min(1,Math.max(0,x));
 let queued=false;
 function position(){

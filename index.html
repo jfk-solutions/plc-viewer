@@ -9,11 +9,12 @@
 <meta property="og:image" content="https://jfk-solutions.github.io/plc-viewer/assets/ai.png">
 <link rel="stylesheet" href="style.css">
 <script src="languages.js" defer></script><script src="viewer.js" defer></script>
+<script src="theme.js"></script>
 </head>
 <body>
 <header><nav class="wrap"><a class="brand" href="./"><img width="38" height="38" src="assets/icon.png" alt="">PLC Viewer</a>
 <div class="links"><a href="#demo" data-t="demo">Demo</a><a href="#screens" data-t="views"></a><a href="#preise" data-t="pricing"></a><a data-link="support" data-t="support"></a></div>
-<select aria-label="Language" id="lang"><option value="de">Deutsch</option><option value="en">English</option><option value="es">Español</option><option value="zh">简体中文</option></select>
+<button class="theme" type="button"></button><span class="language"><select aria-label="Language" id="lang"><option value="de">Deutsch</option><option value="en">English</option><option value="es">Español</option><option value="zh">简体中文</option></select></span>
 </nav></header>
 <main>
 <section id="story">
@@ -21,7 +22,7 @@
 <div class="intro wrap"><small data-t="preview"></small><h1 data-t="title"></h1><p data-t="lead"></p>
 <a class="cta" href="#demo"><span aria-hidden="true">▶</span> <span data-t="try"></span></a></div>
 <div class="theater" inert>
-<div class="controls"><div class="switch"></div></div>
+<div class="controls"><div class="switch"></div><button class="theme" type="button"></button></div>
 <div class="recording"></div>
 <p class="note" data-t="note"></p>
 </div>
@@ -39,6 +40,7 @@
 <div id="gallery"></div>
 </section>
 <section class="wrap info" id="preise"><h2 data-t="pricing"></h2>
+<p class="trial" data-t="trial"></p>
 <div class="prices"><div><strong id="monthly"></strong><p data-t="month"></p></div><div><strong id="annual"></strong><p data-t="year"></p></div></div>
 <p class="fine" data-t="terms"></p>
 <div id="faq"></div></section>

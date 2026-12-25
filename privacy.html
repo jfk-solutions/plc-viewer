@@ -6,10 +6,17 @@
 <style>
 *{box-sizing:border-box}body{margin:0;color:#e4edf7;background:#091322;font:17px/1.6 system-ui,sans-serif}main,header,footer{width:min(44rem,90%);margin:auto}header,footer{padding:1.5rem 0;display:flex;flex-wrap:wrap;gap:1.25rem;border-bottom:1px solid #2a4057}header>a:first-child{color:white;margin-right:auto;font-weight:750;text-decoration:none}footer{border-top:1px solid #2a4057;border-bottom:0}a{color:#5ce4cf;overflow-wrap:anywhere;text-underline-offset:.2em}a:hover{color:white}section{padding:3rem 0}section+section{border-top:1px solid #2a4057}h1{font-size:clamp(2rem,7vw,3.8rem);letter-spacing:-.05em;line-height:1.12;margin:0 0 2rem}h2{margin:2rem 0 .4rem;font-size:1.28rem;line-height:1.35}p{margin:.4rem 0 1rem;color:#c1d0e0}strong{color:white}small{display:block;margin-top:2rem;color:#a8bed6}
 body{background:#f8f8f5;color:#171b20}p,small{color:#475563}header,footer,section+section{border-color:#ccd1d5}header>a:first-child{color:#171b20}a,a:hover{color:#1252cc}header a[aria-current=true]{text-decoration:underline}section+section{border:0}header a{font-size:15px}
+.theme{display:grid;place-items:center;cursor:pointer;width:44px;height:44px;border:1px solid #8797ae66;border-radius:50%;background:none;color:inherit}
+:root[data-theme=dark]{color-scheme:dark}
+[data-theme=dark] body{background:#0c111b;color:#f3f6fc}
+[data-theme=dark] :is(p,small,li){color:#becce0}
+[data-theme=dark] a,[data-theme=dark] header>a:first-child{color:#88baff}
+[data-theme=dark] :is(header,footer,section+section){border-color:#344158}
 </style>
+<script src="theme.js"></script>
 </head>
 <body>
-<header><a id="back" href="./">← PLC Viewer</a><a href="#de">Deutsch</a><a href="#en" lang="en">English</a><a href="#es" lang="es">Español</a><a href="#zh" lang="zh-Hans">简体中文</a></header>
+<header><a id="back" href="./">← PLC Viewer</a><a href="#de">Deutsch</a><a href="#en" lang="en">English</a><a href="#es" lang="es">Español</a><a href="#zh" lang="zh-Hans">简体中文</a><button class="theme" type="button"></button></header>
 <main>
 <section id="de"><h1>Datenschutz</h1>
 <p>Diese Hinweise betreffen PLC Viewer und die Produktwebsite. Ansprechpartner für den Datenschutz ist JFK-Solutions, Jochen Kühner, <a href="mailto:info@jfk-solutions.de">info@jfk-solutions.de</a>. Die Postanschrift findest du im <a href="https://github.com/jfk-solutions/.github/blob/main/profile/imprint.md">Impressum</a>.</p>
