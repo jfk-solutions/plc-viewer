@@ -21,8 +21,7 @@ const motion=matchMedia('(prefers-reduced-motion: reduce)');
 let device=innerWidth<700?'phone':'pad', selected=0;
 let visible=false, video, manualPause=false;
 const deviceName=id=>id==='pad'?'iPad':'iPhone';
-const source=id=>device==='phone' && ['sessions','settings','paths','api','program','overview'].includes(id)
- ? 'assets/'+id+'.png' : 'assets/'+device+'/'+id+'.png';
+const source=(id,target=device)=>'assets/screens/'+lang+'/'+target+'/'+id+'.webp';
 
 function loadVideo(){
  const previous=video;
@@ -117,6 +116,7 @@ function render(){
  $('#annual').textContent=euro.format(annualCents/100);
  $('#saving').textContent=t('saving').replace('{amount}',euro.format((12*monthlyCents-annualCents)/100));
  $('#faq').innerHTML=faq.map(([q,a])=>'<details><summary>'+local(q)+'</summary>'+local(a)+'</details>').join('');
+ syncHero();
  gallery();
 }
 $('#lang').onchange=e=>{
@@ -126,14 +126,16 @@ $('#lang').onchange=e=>{
  render();
 };
 render();
-function syncTheme(){
- const theme=document.documentElement.dataset.theme;
- $('.pair .phone img').src=theme==='dark'?'assets/phone-dark-watch.png':'assets/phone/scl.png';
- $('.pair .tablet img').src=theme==='dark'?'assets/pad-dark.png':'assets/pad/cem.png';
- loadVideo();
+function syncHero(){
+ const dark=document.documentElement.dataset.theme==='dark';
+ $('.pair .phone img').src=source(dark?'watch':'hero','phone');
+ $('.pair .tablet img').src=source(dark?'hero':'cem','pad');
 }
-addEventListener('themechange',syncTheme);
-syncTheme();
+addEventListener('themechange',()=>{
+ syncHero();
+ loadVideo();
+});
+loadVideo();
 const clamp=x=>Math.min(1,Math.max(0,x));
 let queued=false;
 function position(){
