@@ -6,92 +6,100 @@ let lang=url.searchParams.get('lang')||browserLang;
 if(!langs.includes(lang))lang="en";
 const local=s=>s.includes('|')?s.split('|')[langs.indexOf(lang)]:s;
 const t=k=>local(copy[k]);
-const phone=matchMedia('(max-width:760px)').matches;
-let model=phone?'phone':'tablet', panel='alarm', online=true, free=false, group=phone?1:0, selected=group?10:0;
-const icons={
- alarm:'M5 17h14l-2-3V9a5 5 0 0 0-10 0v5z M10 20h4 M12 2v2',
- watch:'M2 12h5l3-9 4 18 3-9h5',
- program:'M2 6v14h20V6H11L9 4H2z M2 9h20',
- ai:'M10 3Q10 12 2 13Q10 13 10 22Q11 13 18 13Q11 12 10 3 M19 2v6 M16 5h6'
-};
-const mark=k=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+icons[k]+'"/></svg>';
-function showDemo(){
- const d=$('#device');
- $('#demo h2').textContent=free?t('running'):t('case');
- if(!d.classList.contains(model)){
-  d.className='frame '+model;
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
-   d.animate([{transform:'perspective(1200px) rotateY(-12deg) scale(.93)',opacity:.5},{transform:'none',opacity:1}],{duration:420,easing:'ease-out'});
- }
- $$('[data-device]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.device===model));
- $('#clear').checked=free;
- $('#connect').textContent=t(online?'disconnect':'reconnect');
- const rows=['Start','Auslauf_frei','Freigabe','Motor'].map((name,i)=>{
-  const v=i===0||free;
-  return '<div class="row"><span>'+name+'</span><b class="'+(v?'yes':'no')+'">'+(v?'TRUE':'FALSE')+'</b></div>';
- }).join('');
- const go=(dest,text)=>'<button class="next" data-panel="'+dest+'">'+t(text)+' →</button>';
- const led='<span class="led '+(free?'green':'')+'"></span>';
- const belt=`<svg class="belt ${free?'moving':''}" viewBox="0 0 280 108" aria-hidden="true">
-  <path d="M29 79v21m-10 0h20m198-21v21m-10 0h20" stroke="#718195" stroke-width="4"/>
-  <rect x="7" y="62" width="250" height="24" rx="12" fill="#dbe4ed" stroke="#53687b" stroke-width="2"/>
-  <path d="M19 74h225" stroke="#69849a" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 13" class="rollers"/>
-  <path d="M233 15v46" stroke="${free?'#11845d':'#cc4b16'}" stroke-width="3" stroke-dasharray="4 2"/>
-  <rect x="224" y="3" width="18" height="14" rx="3" fill="#34465c"/>
-  <g class="parcel" fill="#bdd5fa" stroke="#1554b7" stroke-width="2">
-  <rect x="205" y="25" width="45" height="36" rx="3"/><path d="M222 25v10h10V25" fill="#fff"/></g></svg>`;
- const state='<div class="alarm">'+led+'<b>'+t(free?'fine':'blocked')+'</b><p>'+t(free?'running':'detail')+'</p></div>';
- const panels={
-  alarm:(model==='phone'||innerWidth<=760?belt:'')+state+go('watch','inspect'),
-  watch:rows+go('ai','explain'),
-  program:'<div class="code">FB10 · SCL<br><br>#Freigabe :=<br> &nbsp; #Start <b>AND</b><br> &nbsp; #Auslauf_frei;<br><br>#Motor := #Freigabe;</div>'+go('watch','inspect'),
-  ai:'<div class="question">'+t(free?'change':'why')+'</div><p>'+t(free?'reply':'answer')+'</p>'+go('program','program')
- };
- $('#side').innerHTML=online?'<b>'+t('conveyor')+'</b>'+belt+rows:'';
- $('#panel').innerHTML=online?'<span class="identifier">'+t('conveyor')+' / FB10</span><h3>'+t(panel)+'</h3>'+panels[panel]:'<h3>'+t('offline')+'</h3>'+go('online','reconnect');
- if(!$('#bar').children.length)$('#bar').innerHTML=Object.keys(icons).map(k=>'<button data-panel="'+k+'">'+mark(k)+'<span></span></button>').join('');
- $$('#bar button').forEach(b=>{
-  b.querySelector('span').textContent=t(b.dataset.panel);
-  b.setAttribute('aria-pressed',online&&b.dataset.panel===panel);
-  b.disabled=!online;
- });
+const story=$('#story'), stage=$('.stage'), theater=$('.theater');
+const modal=$('dialog'), full=$('dialog img');
+const pair=$('.pair');
+function centerPair(){
+ stage.style.setProperty('--lift',((stage.clientHeight-pair.clientHeight)/2-pair.offsetTop)+'px');
 }
-$('#demo').onclick=e=>{
- const b=e.target.closest('button');
- if(!b)return;
- if(b.dataset.device)model=b.dataset.device;
- else if(b.id==='reset'){free=false;online=true;panel='alarm'}
- else if(b.id==='connect'||b.dataset.panel==='online')online=!online;
- else if(b.dataset.panel)panel=b.dataset.panel;
- showDemo();
- if(!b.isConnected)$('#bar [aria-pressed=true]')?.focus({preventScroll:true});
-};
-$('#clear').onchange=e=>{free=e.target.checked; showDemo()};
-function setImage(){
- const [name,title,description]=shots[selected];
- $('#shot img').src='assets/'+name+'.png';
- $('#shot img').alt=local(title);
- $('#shot').className=group?'mobile':'';
- $('#desc').textContent=local(description);
- $$('#options button').forEach(b=>b.setAttribute('aria-pressed',Number(b.value)===selected));
+const layout=new ResizeObserver(centerPair);
+layout.observe(stage);
+layout.observe(pair);
+layout.observe($('.intro'));
+centerPair();
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+let device=innerWidth<700?'phone':'pad', selected=0;
+let visible=false, video, manualPause=false;
+const deviceName=id=>id==='pad'?'iPad':'iPhone';
+const source=id=>device==='phone' && ['sessions','settings','paths','api','program','overview'].includes(id)
+ ? 'assets/'+id+'.png' : 'assets/'+device+'/'+id+'.png';
+
+function loadVideo(){
+ const previous=video;
+ const resume=previous ? previous.currentTime : 0;
+ const playing=previous && !previous.paused;
+ previous?.pause();
+ const next=document.createElement('video');
+ next.controls=true;
+ next.muted=true;
+ next.playsInline=true;
+ next.preload='metadata';
+ if(!previous)next.poster=source('graph');
+ next.src='assets/'+device+'.mp4';
+ next.setAttribute('aria-label','PLC Viewer · '+deviceName(device));
+ next.onloadedmetadata=()=>{
+  if(video!==next)return;
+  if(resume>0)next.currentTime=Math.min(resume,next.duration);
+  if(visible && (playing || (!manualPause && !motion.matches)))next.play().catch(()=>{});
+ };
+ next.onpause=()=>{if(visible && video===next)manualPause=true};
+ next.onplay=()=>{manualPause=false};
+ video=next;
+ const box=$('.recording');
+ if(!previous)box.append(next);
+ else {
+  next.preload='auto';
+  const display=()=>{if(video===next)box.replaceChildren(next)};
+  next.onloadeddata=()=>{if(!next.seeking)display()};
+  next.onseeked=display;
+  next.onerror=display;
+ }
+}
+
+function detail(){
+ const [id,title,desc]=shots[selected];
+ full.src=source(id);
+ full.alt=local(title)+' · '+deviceName(device);
+ $('dialog p').textContent=local(desc);
 }
 function gallery(){
- $$('#selection button').forEach((b,i)=>{
-  b.setAttribute('aria-pressed',i===group);
-  b.onclick=()=>{group=i;selected=i?10:0;gallery()};
+ $$('.switch button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===device));
+ $('#gallery').dataset.device=device;
+ shots.forEach(([id,title,desc],i)=>{
+  let card=$('#gallery').children[i];
+  if(!card){
+   card=document.createElement('button');
+   card.innerHTML='<span class="preview"><img loading="lazy" alt=""></span><b></b><span></span>';
+   card.onclick=()=>{
+    selected=i;detail();modal.showModal();
+   };
+   $('#gallery').append(card);
+  }
+  card.querySelector('img').src=source(id);
+  card.querySelector('b').textContent=local(title);
+  card.lastChild.textContent=local(desc);
  });
- $('#options').innerHTML=shots.map((s,i)=>Number(i>=9)===group?'<button value="'+i+'">'+local(s[1])+'</button>':'').join('');
- setImage();
+ if(modal.open)detail();
 }
-$('#options').onclick=e=>{if(e.target.matches('button')){selected=Number(e.target.value);setImage()}};
-const modal=$('dialog'), full=$('dialog img');
-$$('[data-zoom]').forEach(b=>b.onclick=()=>{
- const img=b.querySelector('img')||$('#shot img');
- full.src=img.src;full.alt=img.alt;full.className='';
- modal.showModal();modal.scrollTo(0,0);
-});
-full.onclick=()=>full.classList.toggle('large');
+for(const parent of $$('.switch')){
+ for(const id of ['pad','phone']){
+  const b=document.createElement('button');
+  b.dataset.id=id;b.textContent=deviceName(id);
+  b.onclick=()=>{
+   if(device===id)return;
+   device=id;
+   gallery();
+   loadVideo();
+  };
+  parent.append(b);
+ }
+}
 modal.onclick=e=>{if(e.target===modal)modal.close()};
+modal.onkeydown=e=>{
+ if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+ selected=(selected+(e.key==='ArrowRight'?1:-1)+shots.length)%shots.length;
+ detail();
+};
 function render(){
  document.documentElement.lang=lang==='zh'?'zh-Hans':lang;
  document.title='PLC Viewer · '+t('title');
@@ -106,7 +114,7 @@ function render(){
  $('#monthly').textContent=euro.format(7.99);
  $('#annual').textContent=euro.format(79.99);
  $('#faq').innerHTML=faq.map(([q,a])=>'<details><summary>'+local(q)+'</summary>'+local(a)+'</details>').join('');
- gallery();showDemo();
+ gallery();
 }
 $('#lang').onchange=e=>{
  lang=e.target.value;
@@ -115,30 +123,31 @@ $('#lang').onchange=e=>{
  render();
 };
 render();
-if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
- const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
-  if(e.isIntersecting){e.target.classList.add('enter');observer.unobserve(e.target)}
- }),{threshold:0.06});
- $$('.bench,.gallery,.prices').forEach(e=>observer.observe(e));
+loadVideo();
+const clamp=x=>Math.min(1,Math.max(0,x));
+let queued=false;
+function position(){
+ queued=false;
+ const rect=story.getBoundingClientRect();
+ const p=clamp(-rect.top/Math.max(1,rect.height-stage.offsetHeight));
+ const progress=motion.matches ? 1 : p;
+ stage.style.setProperty('--shift',clamp(progress*1.6));
+ stage.style.setProperty('--reveal',clamp((progress-.55)/.4));
+ stage.style.setProperty('--night',clamp((progress-.25)/.55));
+ theater.inert=progress<.9;
+ $('.intro').inert=!motion.matches && progress>.48;
+ const inView=progress>=.94 && rect.bottom>stage.offsetHeight*.52;
+ if(visible!==inView){
+  visible=inView;
+  if(!visible)video.pause();
+  else if(!manualPause && !motion.matches && !video.ended)video.play().catch(()=>{});
+ }
 }
-
-// Keep the screen flat once the user reaches the controls.
-const motion=matchMedia('(prefers-reduced-motion: reduce)');
-const opening=$('.opening'), pair=$('.pair');
-let pending=false;
-function positionDevices(){
- pending=false;
- if(motion.matches){pair.removeAttribute('style');return}
- const y=-opening.getBoundingClientRect().top;
- const progress=Math.min(1,Math.max(0,(y+70)/Math.min(innerHeight*.58,500)));
- const angle=1-progress;
- pair.style.setProperty('--tilt',(-5-8*angle)+'deg');
- pair.style.setProperty('--roll',(1.5+2*angle)+'deg');
- pair.style.setProperty('--rise',(23*angle)+'px');
- pair.style.setProperty('--size',1.025-.055*angle);
+function schedule(){
+ if(queued)return;
+ queued=true;requestAnimationFrame(position);
 }
-function schedule(){if(!pending){pending=true;requestAnimationFrame(positionDevices)}}
 addEventListener('scroll',schedule,{passive:true});
 addEventListener('resize',schedule);
 motion.addEventListener('change',schedule);
-positionDevices();
+position();

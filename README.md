@@ -4,7 +4,7 @@
 
 Follow a signal from a program alarm to the block that controls it. PLC Viewer connects to compatible Siemens controllers programmed with TIA Portal and displays the program and monitoring data available on the CPU. You can inspect supported blocks without a local engineering project.
 
-[Product website](https://jfk-solutions.github.io/plc-viewer/) · [Try the browser demo](https://jfk-solutions.github.io/plc-viewer/?lang=en#demo) · [Report an issue](https://github.com/jfk-solutions/plc-viewer/issues/new/choose) · [Support](https://jfk-solutions.github.io/plc-viewer/support.html#en)
+[Product website](https://jfk-solutions.github.io/plc-viewer/) · [Watch the app on iPhone and iPad](https://jfk-solutions.github.io/plc-viewer/?lang=en#demo) · [Report an issue](https://github.com/jfk-solutions/plc-viewer/issues/new/choose) · [Support](https://jfk-solutions.github.io/plc-viewer/support.html#en)
 
 This repository hosts the website and the **public issue tracker**. The iOS app is in preparation for the App Store. Its source code is maintained separately.
 

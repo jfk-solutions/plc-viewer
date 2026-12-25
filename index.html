@@ -16,26 +16,27 @@
 <select aria-label="Language" id="lang"><option value="de">Deutsch</option><option value="en">English</option><option value="es">Español</option><option value="zh">简体中文</option></select>
 </nav></header>
 <main>
-<div class="opening"><section class="hero wrap">
-<div class="intro"><small data-t="preview"></small><h1 data-t="title"></h1><p data-t="lead"></p><a class="cta" href="#demo"><span data-t="try"></span><span>↓</span></a></div>
-<div class="pair"><button class="frame tablet" data-zoom><img src="assets/cem.png" alt="CEM · iPad" fetchpriority="high"></button><button class="frame phone" data-zoom><img src="assets/watch.png" alt="PLC Viewer · iPhone" fetchpriority="high"></button></div>
-</section></div>
-<noscript><div class="wrap">PLC Viewer · iPhone &amp; iPad. <a href="https://github.com/jfk-solutions/plc-viewer">Read the guide and see screenshots ↗</a></div></noscript>
-<section class="band" id="demo"><div class="wrap demo">
-<div><small data-t="example"></small><h2 data-t="case"></h2><p data-t="exercise"></p>
-<div class="switch" id="devices"><button data-device="phone">iPhone</button><button data-device="tablet">iPad</button></div>
-<label class="toggle"><input type="checkbox" id="clear"><span data-t="clear"></span></label>
-<button class="reset" id="reset" data-t="reset"></button>
-<p class="notice" data-t="notice"></p></div>
-<div class="bench"><div id="device" class="frame"><div class="screen">
-<div class="top"><b>PLC Viewer</b><button id="connect"></button></div>
-<div id="inside"><div id="panel" aria-live="polite"></div><div id="side"></div></div>
-<div id="bar"></div>
-</div></div></div></div></section>
+<section id="story">
+<div class="stage">
+<div class="intro wrap"><small data-t="preview"></small><h1 data-t="title"></h1><p data-t="lead"></p>
+<a class="cta" href="#demo"><span aria-hidden="true">▶</span> <span data-t="try"></span></a></div>
+<div class="theater" inert>
+<div class="controls"><div class="switch"></div></div>
+<div class="recording"></div>
+<p class="note" data-t="note"></p>
+</div>
+<div class="pair" aria-hidden="true">
+<div class="frame tablet"><img src="assets/pad/cem.png" alt="" fetchpriority="high"></div>
+<div class="frame phone"><img src="assets/phone/scl.png" alt="" fetchpriority="high"></div>
+</div>
+</div>
+<div id="demo"></div>
+</section>
+<noscript><a href="https://github.com/jfk-solutions/plc-viewer">PLC Viewer · Screenshots</a></noscript>
 <section class="wrap catalog" id="screens">
-<div class="heading"><h2 data-t="views"></h2><p data-t="caption"></p></div>
-<div class="gallery"><div class="list"><div id="selection" class="switch"><button>iPad</button><button>iPhone</button></div><div id="options"></div></div>
-<figure><button data-zoom id="shot"><img alt="" loading="lazy"></button><figcaption><span id="desc"></span><button data-zoom data-t="zoom"></button></figcaption></figure></div>
+<div class="heading"><h2 data-t="views"></h2><div class="switch"></div></div>
+<p data-t="caption"></p>
+<div id="gallery"></div>
 </section>
 <section class="wrap info" id="preise"><h2 data-t="pricing"></h2>
 <div class="prices"><div><strong id="monthly"></strong><p data-t="month"></p></div><div><strong id="annual"></strong><p data-t="year"></p></div></div>
@@ -44,5 +45,5 @@
 </main>
 <footer><div class="wrap"><div class="end"><b>JFK-Solutions</b><a href="https://github.com/jfk-solutions/plc-viewer/issues/new/choose" data-t="issue"></a><a data-link="support" data-t="support"></a><a data-link="privacy" data-t="privacy"></a><a href="https://github.com/jfk-solutions/.github/blob/main/profile/imprint.md" data-t="legal"></a></div>
 <p data-t="independent"></p></div></footer>
-<dialog><form method="dialog"><button>×</button></form><img alt=""></dialog>
+<dialog><div class="switch"></div><form method="dialog"><button>×</button></form><img alt=""><p></p></dialog>
 </body></html>
