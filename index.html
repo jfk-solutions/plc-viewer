@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLC Viewer · SPS-Diagnose auf iPhone und iPad</title>
+<meta name="description" content="SPS-Bausteine online beobachten, Aufrufpfade verfolgen und mit KI nach Fehlerursachen suchen. Für iPhone und iPad, direkt an kompatiblen Siemens-Steuerungen.">
+<meta name="theme-color" content="#070e19">
+<link rel="icon" href="assets/icon.png"><link rel="apple-touch-icon" href="assets/icon.png">
+<meta property="og:image" content="https://jfk-solutions.github.io/plc-viewer/assets/ai.png">
+<link rel="stylesheet" href="style.css">
+<script src="viewer.js" defer></script>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="./"><img width="39" height="39" src="assets/icon.png" alt="">PLC Viewer</a>
+<div class="links"><a href="#online">Online-Modus</a><a href="#ki">KI</a><a href="#preise">Preise</a></div>
+<a class="support" href="support.html">Support ↗</a></nav></header>
+<main>
+<section class="hero"><div class="wrap duo">
+<div><small><i></i> iPhone &amp; iPad · Vorschau</small>
+<h1>Warum steht<br>die <em>Anlage?</em></h1>
+<p>Öffne den Baustein direkt aus der SPS. Verfolge den Signalfluss und frag die KI, welche Bedingung noch fehlt.</p>
+<div class="buttons"><a class="cta" href="#online">App erkunden ↓</a><a href="#preise">Preise ansehen</a></div>
+</div>
+<button class="device" data-zoom aria-label="Beispiel mit SCL und KI vergrößern"><img src="assets/ai.png" fetchpriority="high" width="2752" height="2064" alt="SCL mit Prozesswerten und KI-Erklärung der Ventilsteuerung"></button>
+</div>
+<div class="wrap strip"><b>Aktuell für TIA Portal</b><span> KOP</span><span>FUP</span><span>SCL</span><span>AWL</span><span>GRAPH</span><span>CEM</span></div></section>
+
+<section id="online" class="light"><div class="wrap">
+<small>01 / Online beobachten</small><h2>Vom Signal bis zum Baustein.</h2>
+<p>Wähle die Ansicht für deine Fehlersuche. Beim Scrollen folgt die Beobachtung dem sichtbaren Bereich. Über den Aufrufpfad wechselst du zur passenden Instanz.</p>
+<div class="gallery" data-set="online"></div>
+</div></section>
+
+<section id="ki"><div class="wrap duo">
+<div><small>02 / KI-Assistent</small><h2>Frag direkt am Schaltschrank.</h2>
+<p>„Warum steht Förderband 01?“ Tippe oder diktiere deine Frage. Gib den geöffneten Baustein als Kontext frei. Die KI kann Live-Werte prüfen, die Beobachtung starten und den Aufrufpfad wechseln.</p>
+<div class="notes"><b>Lokal auf dem Gerät</b>Auf unterstützten Geräten mit aktivierter Apple Intelligence ab iOS oder iPadOS 26.
+<b>Oder über eine externe API</b>Nutze deinen eigenen API-Schlüssel, etwa für OpenAI. Die Übertragung von Code, Verlauf und Prozesswerten erfordert deine Einwilligung. API-Kosten fallen separat an.
+<b>Schreiben nur mit Freigabe</b>Bestätige Änderungen an unterstützten Einzelwerten einzeln oder für die aktuelle KI-Sitzung. Prüfe Vorschläge vor der Freigabe.</div>
+</div><div class="gallery phones" data-set="ki"></div></div></section>
+
+<section class="light"><div class="wrap duo reverse"><div><small>03 / Mobil diagnostizieren</small><h2>Alle Werte für den nächsten Test.</h2>
+<p>Stelle deine Beobachtungstabelle zusammen. Gruppiere zusammengehörige Signale und prüfe die Lesequalität. In den Programmmeldungen siehst du, was wann passiert ist.</p>
+<p>Auf dem iPhone wechselst du über die Tableiste zwischen Programm, Werten, Alarmen und KI. Auf dem iPad kannst du zwei Bausteine nebeneinander öffnen.</p>
+</div><div class="gallery phones" data-set="mobile"></div></div></section>
+
+<section id="preise"><div class="wrap">
+<small>04 / Geplante Abos in Deutschland</small><h2>Ein Funktionsumfang. Zwei Laufzeiten.</h2>
+<div class="plans"><article>Monatlich<strong>7,99 € <span>/ Monat</span></strong>Für einzelne Einsätze und Inbetriebnahmen.</article>
+<article>Jährlich <mark>15,89 € weniger pro Jahr</mark><strong>79,99 € <span>/ Jahr</span></strong>Entspricht rund 6,67 € pro Monat bei jährlicher Zahlung.</article></div>
+<p class="fine">Die Veröffentlichung im App Store ist in Vorbereitung. Beide Abos verlängern sich automatisch bis zur Kündigung über deinen Apple Account. Maßgeblich ist der beim Kauf angezeigte Preis. Externe KI-Dienste sind nicht im Abo enthalten.</p>
+<h3>Vor dem ersten Einsatz</h3>
+<details open><summary>Was brauche ich für die Verbindung?</summary>Ein iPhone oder iPad ab iOS bzw. iPadOS 17, Netzwerkzugriff auf eine kompatible Siemens-SPS aus einem TIA-Portal-Projekt und die erforderlichen Berechtigungen. Füge die Steuerung über ihre Adresse hinzu. Für die unterstützte Online-Ansicht liest die App die Daten aus der CPU. Du benötigst dafür keine lokale Projektdatei.</details>
+<details><summary>Welche Werte sind sichtbar?</summary>Das hängt von der CPU, den verfügbaren Diagnosedaten, der Programmiersprache und der gewählten Instanz ab. Kurzzeitige Zustände zwischen zwei Abfragen können fehlen. Die Abbildungen zeigen die App mit simulierten Prozessdaten und Beispielgesprächen.</details>
+<details><summary>Was ist beim Einsatz an Maschinen wichtig?</summary>PLC Viewer richtet sich an autorisiertes Fachpersonal. KI-Antworten können Fehler enthalten. Prüfe den Anlagenzustand und sichere die Maschine unabhängig von der App. Die App ist keine Sicherheitsfunktion.</details>
+<details><summary>Welche Sprachen stehen zur Verfügung?</summary>Die App unterstützt Deutsch, Englisch, Spanisch und vereinfachtes Chinesisch. Variablennamen und Programmcode behalten ihre Originalsprache.</details>
+</div></section></main>
+<footer><div class="wrap"><div class="links"><b>PLC Viewer · JFK-Solutions</b><a href="support.html">Support</a><a href="privacy.html">Datenschutz</a><a href="https://github.com/jfk-solutions/.github/blob/main/profile/imprint.md">Impressum</a></div>
+<p>PLC Viewer ist ein unabhängiges Produkt. Wir sind weder die Siemens AG noch mit ihr verbunden. Siemens hat die App weder entwickelt noch autorisiert. Siemens und TIA Portal sind Marken der Siemens AG.</p>
+<p>Alle Bildschirmaufnahmen zeigen Beispieldaten. Die dargestellten KI-Dialoge sind illustrative Beispiele.</p></div></footer>
+<dialog aria-label="Bildschirmaufnahme"><form method="dialog"><button aria-label="Schließen">×</button></form><img alt=""></dialog>
+</body></html>
