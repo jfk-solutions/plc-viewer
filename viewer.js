@@ -112,8 +112,10 @@ function render(){
  $('.brand').href='?lang='+lang;
  $('dialog button').setAttribute('aria-label',t('close'));
  const euro=new Intl.NumberFormat(lang,{style:'currency',currency:'EUR'});
- $('#monthly').textContent=euro.format(7.99);
- $('#annual').textContent=euro.format(79.99);
+ const monthlyCents=799, annualCents=7999;
+ $('#monthly').textContent=euro.format(monthlyCents/100);
+ $('#annual').textContent=euro.format(annualCents/100);
+ $('#saving').textContent=t('saving').replace('{amount}',euro.format((12*monthlyCents-annualCents)/100));
  $('#faq').innerHTML=faq.map(([q,a])=>'<details><summary>'+local(q)+'</summary>'+local(a)+'</details>').join('');
  gallery();
 }
