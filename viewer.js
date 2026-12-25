@@ -34,8 +34,8 @@ function loadVideo(){
  next.muted=true;
  next.playsInline=true;
  next.preload='metadata';
- if(!previous)next.poster=source('graph');
- next.src='assets/'+device+'.mp4';
+ next.poster='assets/'+device+'-poster.png';
+ next.src='assets/'+device+'.mp4?v=dosierung';
  next.setAttribute('aria-label','PLC Viewer · '+deviceName(device));
  next.onloadedmetadata=()=>{
   if(video!==next)return;
