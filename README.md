@@ -1,10 +1,10 @@
 <img src="assets/icon.png" width="72" alt="PLC Viewer icon">
 
-# PLC Viewer for iPhone and iPad
+# PLC Viewer by JFK-Solutions for iPhone and iPad
 
 Follow a signal from a program alarm to the block that controls it. PLC Viewer connects to compatible Siemens controllers programmed with TIA Portal and displays the program and monitoring data available on the CPU. You can inspect supported blocks without a local engineering project.
 
-[Product website](https://jfk-solutions.github.io/plc-viewer/) · [Watch the app on iPhone and iPad](https://jfk-solutions.github.io/plc-viewer/?lang=en#demo) · [Report an issue](https://github.com/jfk-solutions/plc-viewer/issues/new/choose) · [Support](https://jfk-solutions.github.io/plc-viewer/support.html#en)
+[Coming soon to the App Store](https://apps.apple.com/app/plc-viewer-by-jfk-solutions/id6852254666) · [Product website](https://jfk-solutions.github.io/plc-viewer/) · [Watch the app on iPhone and iPad](https://jfk-solutions.github.io/plc-viewer/?lang=en#demo) · [Report an issue](https://github.com/jfk-solutions/plc-viewer/issues/new/choose) · [Support](https://jfk-solutions.github.io/plc-viewer/support.html#en)
 
 This repository hosts the website and the **public issue tracker**. The iOS app is in preparation for the App Store. Its source code is maintained separately.
 

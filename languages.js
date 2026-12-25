@@ -1,7 +1,7 @@
 // Each row contains German, English, Spanish and Simplified Chinese.
 const copy = {
 demo:"Demo|Demo|Demo|演示",
-preview:'App Store · Vorschau|App Store preview|Avance de la app|App Store 预览',
+preview:'Demnächst im App Store|Coming soon to the App Store|Próximamente en el App Store|即将登陆 App Store',
 title:'SPS-Diagnose auf iPhone und iPad.|PLC diagnostics on iPhone and iPad.|Diagnóstico de PLC en iPhone y iPad.|在 iPhone 和 iPad 上诊断 PLC。',
 lead:'Sieh direkt in der SPS, welcher Schritt aktiv ist, welche Freigabe fehlt und was sich gerade ändert.|See which step is active, which condition is missing and what’s changing in the PLC.|Consulta el paso activo, las condiciones que faltan y los cambios en el PLC.|直接查看 PLC 中的活动步、缺失的使能条件和正在变化的数值。',
 try:'App in Aktion|Watch the app|Ver la app en acción|观看应用演示',

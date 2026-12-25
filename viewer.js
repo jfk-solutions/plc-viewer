@@ -37,7 +37,7 @@ function loadVideo(){
  const asset='assets/'+device+'-'+document.documentElement.dataset.theme;
  next.poster=asset+'.png';
  next.src=asset+'.mp4';
- next.setAttribute('aria-label','PLC Viewer · '+deviceName(device));
+ next.setAttribute('aria-label','PLC Viewer by JFK-Solutions · '+deviceName(device));
  next.onloadedmetadata=()=>{
   if(video!==next)return;
   if(resume>0)next.currentTime=Math.min(resume,next.duration);
@@ -103,7 +103,7 @@ modal.onkeydown=e=>{
 };
 function render(){
  document.documentElement.lang=lang==='zh'?'zh-Hans':lang;
- document.title='PLC Viewer · '+t('title');
+ document.title='PLC Viewer by JFK-Solutions · '+t('title');
  $('meta[name=description]').content=t('lead');
  $('#lang').value=lang;
  $$('#lang option').forEach(o=>o.lang=o.value);
