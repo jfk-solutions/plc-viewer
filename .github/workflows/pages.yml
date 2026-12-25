@@ -24,7 +24,7 @@ jobs:
       - name: Stage public assets
         run: |
           mkdir public
-          cp -R assets index.html privacy.html support.html style.css viewer.js public/
+          cp -R assets index.html privacy.html support.html style.css languages.js viewer.js public/
       - uses: actions/upload-pages-artifact@v4
         with:
           path: public

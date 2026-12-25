@@ -5,10 +5,11 @@
 <title>Hilfe &amp; Kontakt · Help &amp; contact | PLC Viewer</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#e4edf7;background:#091322;font:17px/1.6 system-ui,sans-serif}main,header,footer{width:min(44rem,90%);margin:auto}header,footer{padding:1.5rem 0;display:flex;flex-wrap:wrap;gap:1.25rem;border-bottom:1px solid #2a4057}header>a:first-child{color:white;margin-right:auto;font-weight:750;text-decoration:none}footer{border-top:1px solid #2a4057;border-bottom:0}a{color:#5ce4cf;overflow-wrap:anywhere;text-underline-offset:.2em}a:hover{color:white}section{padding:3rem 0}section+section{border-top:1px solid #2a4057}h1{font-size:clamp(2rem,7vw,3.8rem);letter-spacing:-.05em;line-height:1.12;margin:0 0 2rem}h2{margin:2rem 0 .4rem;font-size:1.28rem;line-height:1.35}p{margin:.4rem 0 1rem;color:#c1d0e0}strong{color:white}small{display:block;margin-top:2rem;color:#a8bed6}
+body{background:#f8f8f5;color:#171b20}p,small{color:#475563}header,footer,section+section{border-color:#ccd1d5}header>a:first-child{color:#171b20}a,a:hover{color:#1252cc}header a[aria-current=true]{text-decoration:underline}section+section{border:0}header a{font-size:15px}
 </style>
 </head>
 <body>
-<header><a href="./">← PLC Viewer</a><a href="#de">Deutsch</a><a href="#en" lang="en">English</a></header>
+<header><a id="back" href="./">← PLC Viewer</a><a href="#de">Deutsch</a><a href="#en" lang="en">English</a><a href="#es" lang="es">Español</a><a href="#zh" lang="zh-Hans">简体中文</a></header>
 <main>
 <section id="de"><h1>Hilfe &amp; Kontakt</h1>
 <p>Du erreichst JFK-Solutions unter <a href="mailto:info@jfk-solutions.de">info@jfk-solutions.de</a>. Bitte nenne Gerät, iOS-Version, App-Version und die Schritte bis zum Problem. Lass Zugangsdaten, IP-Adressen und vertrauliche Anlagendaten weg.</p>
@@ -32,6 +33,41 @@
 <h2>How do I manage my subscription?</h2>
 <p>Open <a href="https://apps.apple.com/account/subscriptions">Apple Account subscriptions</a>. To restore a purchase, use the same Apple Account and the restore option in the app.</p>
 <small>PLC Viewer is an independent app by JFK-Solutions. It is not affiliated with, developed by or endorsed by Siemens AG.</small></section>
+<section id="es" lang="es"><h1>Ayuda y contacto</h1>
+<p>Contacta con JFK-Solutions en <a href="mailto:info@jfk-solutions.de">info@jfk-solutions.de</a>. Indica el dispositivo, la versión del sistema y de la app y cómo reproducir el problema. No envíes credenciales, direcciones IP ni datos confidenciales de la instalación.</p>
+<h2>¿Cómo me conecto?</h2><p>Únete a la red autorizada. En la vista general, añade el PLC con la dirección facilitada por el operador. Guarda y pulsa Conectar. Permite el acceso a la red local cuando iOS lo solicite.</p>
+<h2>¿Por qué faltan valores?</h2><p>Abre el bloque y pulsa las gafas. Verifica que el PLC ejecuta el bloque y ofrece datos de diagnóstico. Elige la instancia adecuada en la ruta de llamada. Un valor ausente es desconocido, nunca equivale a FALSE.</p>
+<h2>¿Cómo uso la IA local?</h2><p>Selecciona el procesamiento local en los ajustes de IA. Requiere un dispositivo compatible con iOS o iPadOS 26 o posterior, Apple Intelligence activada y un modelo disponible. El dictado necesita permisos de voz y micrófono y un idioma compatible con el reconocimiento local.</p>
+<h2>¿Cómo gestiono la suscripción?</h2><p>Abre las <a href="https://apps.apple.com/account/subscriptions">suscripciones de tu cuenta de Apple</a>. Para restaurar una compra utiliza la misma cuenta y la opción de restaurar en la aplicación.</p>
+<small>PLC Viewer es una aplicación independiente de JFK-Solutions sin afiliación con Siemens AG. Siemens no la ha desarrollado ni autorizado.</small></section>
+<section id="zh" lang="zh-Hans"><h1>帮助与联系</h1>
+<p>请通过 <a href="mailto:info@jfk-solutions.de">info@jfk-solutions.de</a> 联系 JFK-Solutions，注明设备型号、系统版本、应用版本和复现步骤。请勿提供登录凭据、IP 地址或机密生产数据。</p>
+<h2>如何连接？</h2><p>加入已获授权的工厂网络，在概览中添加 PLC，输入运营方提供的地址，保存并点按连接。iOS 提示时请允许访问本地网络。</p>
+<h2>为什么看不到实时值？</h2><p>打开程序块并点按眼镜图标。确认 PLC 正在执行该程序块且可提供诊断数据。如果存在多个调用，请在调用路径中选择正确的实例。缺失的值为未知，不能视为 FALSE。</p>
+<h2>如何使用设备端 AI？</h2><p>在 AI 设置中选择本地处理。需要运行 iOS 或 iPadOS 26 及以上版本的兼容设备、启用 Apple 智能并具有可用模型。听写还需要麦克风和语音识别权限，以及本地识别支持的语言。</p>
+<h2>如何管理订阅？</h2><p>打开 <a href="https://apps.apple.com/account/subscriptions">Apple 账户的订阅</a>。如需恢复购买，请使用同一账户及应用内的恢复功能。</p>
+<small>PLC Viewer 是 JFK-Solutions 的独立应用，与西门子股份公司无关联，未经其开发或授权。</small></section>
 </main>
 <footer><a href="privacy.html">Datenschutz · Privacy</a><a href="support.html">Support</a><a href="https://github.com/jfk-solutions/.github/blob/main/profile/imprint.md">Impressum · Legal notice</a></footer>
+<script>
+function choose(){
+ const codes=['de','en','es','zh'];
+ const user=navigator.language.slice(0,2);
+ const lang=codes.includes(location.hash.slice(1))?location.hash.slice(1):codes.includes(user)?user:'en';
+ const n=codes.indexOf(lang);
+ document.documentElement.lang=lang==='zh'?'zh-Hans':lang;
+ document.querySelectorAll('section').forEach(section=>section.hidden=section.id!==lang);
+ document.title=document.querySelector('section:not([hidden]) h1').textContent+' · PLC Viewer';
+ document.getElementById('back').href='./?lang='+lang;
+ document.querySelectorAll('header a[href^="#"]').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+lang));
+ const links=document.querySelectorAll('footer a');
+ links[0].textContent=['Datenschutz','Privacy','Privacidad','隐私'][n];
+ links[1].textContent=['Hilfe','Support','Ayuda','支持'][n];
+ links[2].textContent=['Impressum','Legal notice','Aviso legal','法律声明'][n];
+ links[0].hash=lang;links[1].hash=lang;
+ requestAnimationFrame(()=>window.scrollTo(0,0));
+}
+choose();
+addEventListener('hashchange',choose);
+</script>
 </body></html>
