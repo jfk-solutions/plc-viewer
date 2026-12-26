@@ -24,17 +24,25 @@ const deviceName=id=>id==='pad'?'iPad':'iPhone';
 const source=(id,target=device)=>'assets/screens/'+lang+'/'+target+'/'+id+'.webp';
 
 function loadVideo(){
- const previous=video;
+ const box=$('.recording');
+ const previous=box.querySelector('video');
+ if(video && video!==previous){
+  video.pause();
+  video.removeAttribute('src');
+  video.load();
+ }
  const resume=previous ? previous.currentTime : 0;
- const playing=previous && !previous.paused;
+ const playing=previous && (!previous.paused || (video!==previous && !manualPause && !motion.matches));
  previous?.pause();
  const next=document.createElement('video');
  next.controls=true;
  next.muted=true;
  next.playsInline=true;
  next.preload='metadata';
- const asset='assets/'+device+'-'+document.documentElement.dataset.theme;
- next.poster=asset+'.png';
+ const prefix=lang==='de'?'':lang+'-';
+ const asset='assets/'+prefix+device+'-'+document.documentElement.dataset.theme;
+ next.poster=asset+(lang==='de'?'.png':'.webp');
+ next.lang=document.documentElement.lang;
  next.src=asset+'.mp4';
  next.setAttribute('aria-label','PLC Viewer by JFK-Solutions · '+deviceName(device));
  next.onloadedmetadata=()=>{
@@ -45,7 +53,6 @@ function loadVideo(){
  next.onpause=()=>{if(visible && video===next)manualPause=true};
  next.onplay=()=>{manualPause=false};
  video=next;
- const box=$('.recording');
  if(!previous)box.append(next);
  else {
   next.preload='auto';
@@ -124,6 +131,7 @@ $('#lang').onchange=e=>{
  const next=new URL(location.href);next.searchParams.set('lang',lang);
  history.replaceState(null,'',next);
  render();
+ loadVideo();
 };
 render();
 function syncHero(){
