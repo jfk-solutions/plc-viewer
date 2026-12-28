@@ -4,9 +4,9 @@
 
 Follow a signal from a program alarm to the block that controls it. PLC Viewer connects to compatible Siemens controllers programmed with TIA Portal and displays the program and monitoring data available on the CPU. You can inspect supported blocks without a local engineering project.
 
-[Coming soon to the App Store](https://apps.apple.com/app/plc-viewer-by-jfk-solutions/id6852254666) · [Product website](https://jfk-solutions.github.io/plc-viewer/) · [Watch the app on iPhone and iPad](https://jfk-solutions.github.io/plc-viewer/?lang=en#demo) · [Report an issue](https://github.com/jfk-solutions/plc-viewer/issues/new/choose) · [Support](https://jfk-solutions.github.io/plc-viewer/support.html#en)
+[Download on the App Store](https://apps.apple.com/app/plc-viewer-by-jfk-solutions/id6852254666) · [Product website](https://jfk-solutions.github.io/plc-viewer/) · [Watch the app on iPhone and iPad](https://jfk-solutions.github.io/plc-viewer/?lang=en#demo) · [Report an issue](https://github.com/jfk-solutions/plc-viewer/issues/new/choose) · [Support](https://jfk-solutions.github.io/plc-viewer/support.html#en)
 
-This repository hosts the website and the **public issue tracker**. The iOS app is in preparation for the App Store. Its source code is maintained separately.
+This repository hosts the website and the **public issue tracker**. The iOS app is available on the App Store. Its source code is maintained separately.
 
 ![iPad showing SCL process values next to a conversation about a valve](assets/screens/en/pad/ai.webp)
 
@@ -58,7 +58,7 @@ Type or dictate a question, choose whether to share the open block and keep rela
 </p>
 
 - Local inference requires a compatible device with Apple Intelligence enabled, an available model and iOS or iPadOS 26 or later. Dictation needs microphone access, speech recognition permission and a supported local language.
-- An [external API](assets/screens/en/phone/api.webp) requires your own credentials and may incur separate charges. With your consent, prompts, conversation history, code, tag names, live values and tool results may be shared with the provider. Obtain the operator’s permission first.
+- The [OpenAI integration](assets/screens/en/phone/api.webp) requires your own API key. API usage is billed separately. ChatGPT subscription sign-in is unavailable in the App Store version. With your consent, prompts, conversation history, code, tag names, live values and tool results may be shared with the provider. Obtain the operator’s permission first.
 - Watch tables are read-only. The assistant can request changes to supported scalar values with individual or session-level approval. Leave write access disabled for observation. Check every proposed action against the actual machine state.
 
 **For authorized personnel only.** AI output may be wrong. Use independent safeguards and site procedures for machine safety. PLC Viewer is not a safety function.
@@ -67,7 +67,7 @@ Type or dictate a question, choose whether to share the open block and keep rela
 
 The app targets iOS and iPadOS 17 or later. The interface supports English, German, Spanish and Simplified Chinese. Program identifiers and source code remain in their original language.
 
-Eligible new subscribers will be able to try either plan free for seven days at launch, once per subscription group. Cancel in Apple subscriptions at least 24 hours before the trial ends to avoid being charged. Otherwise, billing starts automatically for the selected plan. Local App Store prices apply. Planned German pricing is **€7.99 per month** or **€79.99 per year**. Both auto-renewing subscriptions include the same app features. The applicable price will be shown in the App Store. Manage subscriptions through your Apple Account.
+Eligible new subscribers can try either plan free for seven days, once per subscription group. Cancel in Apple subscriptions at least 24 hours before the trial ends to avoid being charged. Otherwise, billing starts automatically for the selected plan. Local App Store prices apply. In Germany, the price is **€7.99 per month** or **€79.99 per year**. Both auto-renewing subscriptions include the same app features. Manage subscriptions through your Apple Account.
 
 ## Report bugs and request features here
 
